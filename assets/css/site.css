@@ -362,6 +362,7 @@ kbd { margin-left: 6px; padding: 2px 5px; border-radius: 4px; border: 1px solid 
 .rt td small { margin-left: 4px; font: 500 10.5px/1 var(--mono); color: var(--ink-2); }
 .rt .effort { color: var(--ink-3); }
 .rt .sub { display: none; margin-top: 3px; font-weight: 400; font-size: 12px; color: var(--ink-2); }
+.rt .sub::before { content: attr(data-sub); }
 .rt tr.group td { padding: 13px 7px 5px 20px; border-bottom: 0; font: 500 10.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
 .rt tbody th, .rt thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--surface); }
 @media (max-width: 760px) { .rt .harness { display: none; } .rt .sub { display: block; }
@@ -379,7 +380,7 @@ kbd { margin-left: 6px; padding: 2px 5px; border-radius: 4px; border: 1px solid 
 .footer { border-top: 1px solid var(--line); padding: 48px var(--gutter) 56px; }
 .footer-grid { max-width: var(--maxw); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
 .footer .label { margin-bottom: 10px; }
-.footer-links { margin: 16px 0 0; display: flex; gap: 18px; font-size: 14px; }
+.footer-links { margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 18px; font-size: 14px; }
 .footer-links a { color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
 .footer-links a:hover { color: var(--ink); }
 @media (max-width: 760px) { .footer-grid { grid-template-columns: minmax(0, 1fr); } }

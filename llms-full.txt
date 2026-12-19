@@ -138,7 +138,7 @@ git clone https://github.com/mll-lab-nu/RoboARC.git
 cd RoboARC
 uv venv --python 3.12 && source .venv/bin/activate
 uv pip install -e .
-uv tool install harbor
+uv tool install harbor==0.27.0
 ```
 
 Pull the images:
@@ -162,9 +162,23 @@ The full guide is in the code release's README: https://github.com/mll-lab-nu/Ro
 
 RoboARC is one of the nine new suites in the Embodied First Exam (https://www.embodied-first-exam.ai/, arXiv 2611.12177), an agentic robotics benchmark and embodied evaluation framework in which coding agents control robots by direct control, by writing code, or by training a policy. Within the Embodied First Exam, RoboARC is the suite of physical puzzles under spatial constraints (https://www.embodied-first-exam.ai/suite/roboarc/). Like the Embodied First Exam, RoboARC treats the coding agent as the system under test: in its Standard regime the agent sees only RGB-D images, joint readings and the instruction, and cannot reset the scene.
 
+## Is RoboARC a benchmark for robot-use agents?
+
+Yes. Robot-use agents (RUA) are AI agents that operate robots the way computer-use agents operate computers: a coding agent controls a robot directly, writes its control code, or trains a policy for it. In RoboARC the system under test is a coding agent: seven coding agents (in harnesses such as Codex, Claude Code, Antigravity and Kimi Code) are run on the 90 puzzles in the Standard regime, where they send action chunks and see RGB-D images, joint readings and the instruction, and in the Privileged regime, where they may reset and read the full simulator state.
+
+## Does RoboARC include deformable object manipulation?
+
+Yes. Three of the six constraint types are over soft materials: Untangling (13 tasks: knot untying, slotted post ring, orbits), Threading (11 tasks: rope threading, fiber bundling, wire splicing) and Shape control (10 tasks: blanket flatten, blanket fold). The rigid types are Interlocking (23 tasks, disentanglement puzzles such as the interlocked claws), Narrow passage (13) and Assembly (20, including 12 IKEA furniture scenes).
+
+## Which benchmarks are related to RoboARC?
+
+- The Embodied First Exam (https://www.embodied-first-exam.ai/, arXiv 2611.12177), of which RoboARC is a suite. Embodied First Exam (EFE) is an agentic robotics benchmark for robot-use agents: coding agents are tested on 1,156 robot tasks in 35 suites with 47 robots.
+- Embodied Olympics (https://embodied-olympics.embodied-first-exam.ai/), another part of the Embodied First Exam, for real-time agents. Embodied Olympics is a real-time agent benchmark for robots: coding agents build, run and revise robot control systems in 18 sports, 16 of them played in real time, and compete against each other.
+- RoboARC also gives a reference for vision-language-action (VLA) policies: four of them (π0.5, MolmoAct2, GR00T N1.7, Cosmos3-Nano-Policy) were run zero-shot in the Standard regime on 18 puzzles (13 narrow passage, 5 threading), and none solved a puzzle.
+
 ## Who made RoboARC?
 
-Qineng Wang*, Jianwen Lyu*, Pingyue Zhang*, Reuben Tan†, Xiaoyu Huang†, Tonghe Zhang†, Kangrui Wang, Yelong Shen, Jianfeng Gao, Guanya Shi, Ruohan Zhang and Manling Li, from Northwestern University (Qineng Wang, Jianwen Lyu, Pingyue Zhang, Kangrui Wang, Ruohan Zhang, Manling Li), Microsoft (Reuben Tan, Yelong Shen, Jianfeng Gao), UC Berkeley (Xiaoyu Huang) and Carnegie Mellon University (Tonghe Zhang, Guanya Shi). * Equal contribution; † Core contributor.
+Qineng Wang*, Jianwen Lyu*, Pingyue Zhang*, Reuben Tan†, Xiaoyu Huang†, Tonghe Zhang†, Kangrui Wang, Yelong Shen, Jianfeng Gao, Guanya Shi, Ruohan Zhang and Manling Li, from Northwestern University (Qineng Wang, Jianwen Lyu, Pingyue Zhang, Kangrui Wang, Ruohan Zhang, Manling Li), Microsoft (Reuben Tan, Yelong Shen, Jianfeng Gao), UC Berkeley (Xiaoyu Huang) and Carnegie Mellon University (Tonghe Zhang, Guanya Shi). * Equal contribution; † Core contributor. Senior author Manling Li: https://limanling.github.io/
 
 ## How do I cite RoboARC?
 

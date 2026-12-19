@@ -94,8 +94,9 @@ import('./hero.js')
 /* ---------- 01 the puzzle wall: one card per family with a clip, stepping through its tasks ---------- */
 const stepLabel = (e) => e.label || e.nn;             // a task's number; an IKEA scene's name
 const VER = '2026-11-22-clips';                       // new clips under the same file names: bump it with the other ?v= values
-function mediaHTML(e) {
-  const video = `<video muted loop playsinline preload="none" poster="${e.poster}?v=${VER}" src="${e.video}?v=${VER}"></video>`;
+function mediaHTML(e, name) {
+  const label = `${name} ${stepLabel(e)}: ${e.orbit ? 'start state' : 'reference solution'}`;
+  const video = `<video muted loop playsinline preload="none" poster="${e.poster}?v=${VER}" src="${e.video}?v=${VER}" title="${label}" aria-label="${label}"></video>`;
   return e.orbit ? `${video}<span class="card-badge muted">start state</span>` : video;
 }
 async function renderWall() {
@@ -113,7 +114,7 @@ async function renderWall() {
     return `
     <article class="card reveal" data-group="${fam.type}" data-id="${f.id}" tabindex="0">
       <div class="card-media frame">
-        <div class="card-slot">${mediaHTML(e)}</div>
+        <div class="card-slot">${mediaHTML(e, f.name)}</div>
         <div class="card-step" role="group" aria-label="Task">
           <button data-step="-1" aria-label="Previous task">‹</button>
           <span class="card-step-label">${stepLabel(e)}</span>
@@ -141,7 +142,7 @@ async function renderWall() {
     const card = b.closest('.card'), id = card.dataset.id, list = clips(id);
     state[id] = (state[id] + Number(b.dataset.step) + list.length) % list.length;
     const e = list[state[id]];
-    card.querySelector('.card-slot').innerHTML = mediaHTML(e);
+    card.querySelector('.card-slot').innerHTML = mediaHTML(e, FAMILIES.find((f) => f.id === id).name);
     card.querySelector('.card-step-label').textContent = stepLabel(e);
     const v = card.querySelector('video');
     if (v) { io.observe(v); v.play().catch(() => {}); }
@@ -230,7 +231,7 @@ async function renderResults() {
       <tr>${REGIMES.map(([regime]) => cols.map((c) => `<th class="${regime}${c === 'all' ? ' all' : ''}"><abbr title="${TYPE_HEAD[c][1]}">${TYPE_HEAD[c][0]}</abbr></th>`).join('')).join('')}</tr>
     </thead>
     <tbody>${groups.map((g) => `<tr class="group"><td class="l" colspan="${2 + 2 * cols.length}">${g}</td></tr>${r.agents.filter((a) => a.group === g).map((a) => `
-      <tr><th class="l" scope="row">${a.model}<span class="sub">${HARNESS[a.harness] || a.harness} (${a.effort})</span></th><td class="l harness">${HARNESS[a.harness] ? `<abbr title="${HARNESS[a.harness]}">${a.harness}</abbr>` : a.harness} <span class="effort">(${a.effort})</span></td>${REGIMES.map(([regime]) => cols.map((_, k) => cell(a, regime, k)).join('')).join('')}</tr>`).join('')}`).join('')}</tbody>`;
+      <tr><th class="l" scope="row">${a.model}<span class="sub" data-sub="${HARNESS[a.harness] || a.harness} (${a.effort})"></span></th><td class="l harness">${HARNESS[a.harness] ? `<abbr title="${HARNESS[a.harness]}">${a.harness}</abbr>` : a.harness} <span class="effort">(${a.effort})</span></td>${REGIMES.map(([regime]) => cols.map((_, k) => cell(a, regime, k)).join('')).join('')}</tr>`).join('')}`).join('')}</tbody>`;
 }
 
 /* ---------- 02 in 3D: the reference solutions redrawn from their replays ---------- */

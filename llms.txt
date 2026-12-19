@@ -1,8 +1,10 @@
 # RoboARC
 
-> RoboARC is a benchmark of 90 physical puzzles for robotic manipulation under spatial constraints: six constraint types over rigid and soft materials, on three robots in MuJoCo, each task in a Privileged and a Standard regime. Paper: "RoboARC: Physical Puzzles for Robotic Manipulation under Spatial Constraints" (2026; arXiv 2611.33390, https://arxiv.org/abs/2611.33390), from Northwestern University, Microsoft, UC Berkeley and Carnegie Mellon University. Project page: https://roboarc.embodied-first-exam.ai/
+> RoboARC is a suite of the Embodied First Exam: 90 physical puzzles that test robotic manipulation under spatial constraints, on rigid and deformable objects, with three robots in MuJoCo. Robot-use agents (RUA) are AI agents that operate robots the way computer-use agents operate computers: a coding agent controls a robot directly, writes its control code, or trains a policy for it. RoboARC has six constraint types over rigid and soft materials, and each task runs in a Privileged and a Standard regime. Paper: "RoboARC: Physical Puzzles for Robotic Manipulation under Spatial Constraints" (2026; arXiv 2611.33390, https://arxiv.org/abs/2611.33390), from Northwestern University, Microsoft, UC Berkeley and Carnegie Mellon University. Project page: https://roboarc.embodied-first-exam.ai/
 
 The question RoboARC asks: when manipulation hinges on spatial constraints, can robots reason out the right motions? Each task is a physical puzzle. In one, two claws are hooked through each other: pulling only jams them, and they come apart only when turned in the right order. Others ask a robot to bring a spiky ball out of a cage, untie a knot, thread a rope through rings in order, assemble IKEA furniture or fold a blanket.
+
+It is an agentic robotics benchmark and embodied AI benchmark for deformable and rigid manipulation, including rope untangling and disentanglement puzzles.
 
 ## Key facts
 
@@ -44,6 +46,13 @@ The question RoboARC asks: when manipulation hinges on spatial constraints, can 
 - Full guide (install, images, evaluating an agent): https://github.com/mll-lab-nu/RoboARC#readme
 - Paper (arXiv): https://arxiv.org/abs/2611.33390
 - Questions and answers for language models: https://roboarc.embodied-first-exam.ai/llms-full.txt
+
+## Related
+
+- Embodied First Exam: https://www.embodied-first-exam.ai/ (arXiv 2611.12177). Embodied First Exam (EFE) is an agentic robotics benchmark for robot-use agents: coding agents are tested on 1,156 robot tasks in 35 suites with 47 robots. RoboARC's page there: https://www.embodied-first-exam.ai/suite/roboarc/
+- Blog post, "Embodied First Exam: An Agentic Robotics Benchmark": https://www.embodied-first-exam.ai/blogs/agentic-robotics-benchmark/
+- Embodied Olympics: https://embodied-olympics.embodied-first-exam.ai/ . Embodied Olympics is a real-time agent benchmark for robots: coding agents build, run and revise robot control systems in 18 sports, 16 of them played in real time, and compete against each other.
+- Senior author: Manling Li (https://limanling.github.io/)
 
 ## Authors
 
