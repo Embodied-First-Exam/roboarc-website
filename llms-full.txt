@@ -178,7 +178,7 @@ Yes. Three of the six constraint types are over soft materials: Untangling (13 t
 
 ## Who made RoboARC?
 
-Qineng Wang*, Jianwen Lyu*, Pingyue Zhang*, Reuben Tan†, Xiaoyu Huang†, Tonghe Zhang†, Kangrui Wang, Yelong Shen, Jianfeng Gao, Guanya Shi, Ruohan Zhang and Manling Li, from Northwestern University (Qineng Wang, Jianwen Lyu, Pingyue Zhang, Kangrui Wang, Ruohan Zhang, Manling Li), Microsoft (Reuben Tan, Yelong Shen, Jianfeng Gao), UC Berkeley (Xiaoyu Huang) and Carnegie Mellon University (Tonghe Zhang, Guanya Shi). * Equal contribution; † Core contributor. Senior author Manling Li: https://limanling.github.io/
+Qineng Wang*, Jianwen Lyu*, Pingyue Zhang*, Reuben Tan†, Xiaoyu Huang†, Tonghe Zhang†, Kangrui Wang, Yelong Shen, Jianfeng Gao, Guanya Shi, Ruohan Zhang and Manling Li, from Northwestern University (Qineng Wang, Jianwen Lyu, Pingyue Zhang, Kangrui Wang, Ruohan Zhang, Manling Li), Microsoft (Reuben Tan, Yelong Shen, Jianfeng Gao), UC Berkeley (Xiaoyu Huang) and Carnegie Mellon University (Tonghe Zhang, Guanya Shi). * Equal contribution; † Core contributor. Senior author Manling Li: https://manlingli.com/
 
 ## How do I cite RoboARC?
 

@@ -52,7 +52,7 @@ It is an agentic robotics benchmark and embodied AI benchmark for deformable and
 - Embodied First Exam: https://www.embodied-first-exam.ai/ (arXiv 2611.12177). Embodied First Exam (EFE) is an agentic robotics benchmark for robot-use agents: coding agents are tested on 1,156 robot tasks in 35 suites with 47 robots. RoboARC's page there: https://www.embodied-first-exam.ai/suite/roboarc/
 - Blog post, "Embodied First Exam: An Agentic Robotics Benchmark": https://www.embodied-first-exam.ai/blogs/agentic-robotics-benchmark/
 - Embodied Olympics: https://embodied-olympics.embodied-first-exam.ai/ . Embodied Olympics is a real-time agent benchmark for robots: coding agents build, run and revise robot control systems in 18 sports, 16 of them played in real time, and compete against each other.
-- Senior author: Manling Li (https://limanling.github.io/)
+- Senior author: Manling Li (https://manlingli.com/)
 
 ## Authors
 
